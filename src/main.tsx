@@ -8,8 +8,10 @@ import MaintenancePage from './pages/MaintenancePage.tsx'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { GoogleOAuthProvider } from '@react-oauth/google'
 import { GOOGLE_CLIENT_ID } from './constants/env'
+import NoticePage from './pages/NoticePage.tsx'
 
 const IS_MAINTENANCE_MODE = import.meta.env.VITE_MAINTENANCE_MODE === 'true'
+const IS_NOTICE_MODE = import.meta.env.VITE_NOTICE_MODE === 'true'
 const GA_TRACKING_ID = import.meta.env.VITE_GA_TRACKING_ID
 const GA_ENABLED = import.meta.env.VITE_GA_ENABLED === 'true'
 
@@ -65,6 +67,10 @@ prepare().then(() => {
     <React.StrictMode>
       <BrowserRouter>
         {IS_MAINTENANCE_MODE ? (
+          <Routes>
+            <Route path="*" element={<NoticePage />} />
+          </Routes>
+        ) : IS_NOTICE_MODE ? (
           <Routes>
             <Route path="*" element={<MaintenancePage />} />
           </Routes>
