@@ -4,12 +4,17 @@ import Notice from '/public/notice.png'
 const NoticePage = () => {
   const endDate = import.meta.env.VITE_NOTICE_DATE || '2026.MM.DD'
   const appleStoreLink = import.meta.env.VITE_APPLE_STORE_LINK
+  const playStoreLink = import.meta.env.VITE_PLAY_STORE_LINK
 
   const handleAppleClick = () => {
     if (appleStoreLink) {
       window.open(appleStoreLink, '_blank')
-    } else {
-      alert('The iOS app is currently under review and will be available soon.')
+    }
+  }
+
+  const handleAndroidClick = () => {
+    if (playStoreLink) {
+      window.open(playStoreLink, '_blank')
     }
   }
 
@@ -32,15 +37,8 @@ const NoticePage = () => {
       <Button variant="notice" size="notice" onClick={handleAppleClick}>
         Go to Apple App Store
       </Button>
-      <Button
-        disabled
-        variant="disabledNotice"
-        size="notice"
-        className="
-        cursor-not-allowed pointer-events-none mt-3
-      "
-      >
-        Google Play version is coming soon
+      <Button className="mt-3" variant="notice" size="notice" onClick={handleAndroidClick}>
+        Go to Play Store
       </Button>
       <p className="mt-5 text-[#aba9ad] text-[12px]">
         Our Privacy Policy and Terms
