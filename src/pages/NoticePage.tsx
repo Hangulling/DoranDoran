@@ -19,7 +19,7 @@ const NoticePage = () => {
   }
 
   return (
-    <div className="flex flex-col items-center h-full text-center mb-[91px]">
+    <div className="flex flex-col items-center min-h-screen text-center bg-white pb-[91px]">
       <img src={Notice} />
       <h2 className="text-[24px] text-title text-[#2C2A2C] mb-6">Service Closure Notice</h2>
       <p className="text-[14px] text-[#78757a] mb-5">

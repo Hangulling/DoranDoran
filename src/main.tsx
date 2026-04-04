@@ -66,11 +66,11 @@ prepare().then(() => {
   root.render(
     <React.StrictMode>
       <BrowserRouter>
-        {IS_MAINTENANCE_MODE ? (
+        {IS_NOTICE_MODE ? (
           <Routes>
             <Route path="*" element={<NoticePage />} />
           </Routes>
-        ) : IS_NOTICE_MODE ? (
+        ) : IS_MAINTENANCE_MODE ? (
           <Routes>
             <Route path="*" element={<MaintenancePage />} />
           </Routes>
